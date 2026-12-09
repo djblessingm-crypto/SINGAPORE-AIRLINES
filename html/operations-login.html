@@ -1,59 +1,529 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Operations Login | Singapore Airlines PTFS</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A1E3C">
+<meta name="description" content="Sign in to the Singapore Airlines PTFS operations portal to plan flights, manage routes and oversee day-to-day flight operations for our independent Roblox PTFS virtual airline.">
+<meta property="og:title" content="Operations Portal | Singapore Airlines PTFS">
+<meta property="og:description" content="Sign in to the operations portal of our independent Roblox PTFS virtual airline.">
+<title>Operations Portal | Singapore Airlines PTFS</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <style>
-:root{--navy:#06152d;--navy2:#102b50;--gold:#d6b36a;--white:#fff;--muted:#b7c4d5}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--navy);color:var(--white);min-height:100vh}
-a{color:inherit;text-decoration:none}
-#loader{position:fixed;inset:0;z-index:9999;background:#06152d;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s ease}
-#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loader-brand{font-weight:700;letter-spacing:3px;color:var(--gold);font-size:clamp(18px,3vw,27px);text-align:center}
-.loader-sub{margin-top:12px;color:var(--muted);font-size:10px;letter-spacing:3px}
-.loader-plane{font-size:34px;margin:32px 0 20px;animation:fly 2s ease-in-out infinite}
-.loader-track{height:3px;width:220px;border-radius:20px;background:#263b55;overflow:hidden}
-.loader-progress{height:100%;width:0;background:var(--gold);animation:progress 1.7s ease forwards}
-@keyframes progress{to{width:100%}}@keyframes fly{0%,100%{transform:translateX(-32px)}50%{transform:translateX(32px) translateY(-7px)}}
-.site-header{position:sticky;top:0;z-index:100;background:rgba(5,18,38,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(214,179,106,.18);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-size:16px;font-weight:700;letter-spacing:2px;color:var(--gold)}
-.site-nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.site-nav a{font-size:12px;color:#e7edf5;transition:.2s}
-.site-nav a:hover{color:var(--gold)}
-.menu-toggle{display:none;border:0;background:transparent;color:white;font-size:26px}
-main{min-height:70vh}
-.hero{padding:110px 8%;min-height:65vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(4,15,32,.97),rgba(4,15,32,.58)),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85') center/cover}
-.hero-inner{max-width:760px}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;margin-bottom:22px}
-h1{font-size:clamp(38px,6vw,72px);line-height:1.08;margin-bottom:22px}
-h1 span,.gold{color:var(--gold)}
-.hero p,.muted{color:var(--muted);line-height:1.8;max-width:650px}
-.btn{display:inline-block;margin:24px 12px 0 0;padding:14px 23px;border-radius:30px;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px}
-.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.content{padding:75px 8%}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title small{color:var(--gold);letter-spacing:4px}
-.section-title h2{font-size:34px;margin:12px 0}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{padding:30px;border-radius:24px;background:linear-gradient(145deg,#102b50,#091c36);border:1px solid rgba(214,179,106,.2);min-height:155px}
-.card h3{color:var(--gold);margin-bottom:12px}
-.card p{color:var(--muted);line-height:1.7;font-size:14px}
-.site-footer{padding:30px 8%;text-align:center;color:var(--muted);font-size:12px;line-height:1.9;border-top:1px solid rgba(214,179,106,.15)}
-@media(max-width:850px){.site-header{padding:16px 5%}.menu-toggle{display:block}.site-nav{display:none;position:absolute;top:68px;left:4%;width:92%;padding:22px;background:#0b2342;border:1px solid rgba(214,179,106,.25);border-radius:22px;flex-direction:column;align-items:stretch}.site-nav.open{display:flex}.site-nav a{padding:8px}.cards{grid-template-columns:1fr}.hero{padding:90px 7%;min-height:70vh}.content{padding:60px 7%}}
+:root{
+  --white:#ffffff;
+  --cream:#f6f8fb;
+  --navy:#0a1e3c;
+  --navy-deep:#06152d;
+  --navy-soft:#142f57;
+  --gold:#c8a24c;
+  --gold-2:#e7ce94;
+  --gold-deep:#a87c2b;
+  --text:#13253f;
+  --muted:#586a84;
+  --line:rgba(10,30,60,.10);
+  --radius:26px;
+  --radius-sm:18px;
+  --pill:999px;
+  --shadow:0 20px 55px rgba(10,30,60,.10);
+  --shadow-soft:0 12px 32px rgba(10,30,60,.07);
+  --maxw:1240px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
 
-.page-hero{padding:75px 8% 45px;background:linear-gradient(135deg,#102b50,#06152d);border-bottom:1px solid rgba(214,179,106,.16)}
-.page-hero h1{font-size:clamp(34px,5vw,54px)}
-.notice{margin-top:28px;padding:22px 25px;border:1px solid rgba(214,179,106,.22);border-radius:20px;background:rgba(16,43,80,.55);color:var(--muted);line-height:1.7}
-</style></head><body>
-<div id="loader"><div class="loader-brand">SINGAPORE AIRLINES PTFS</div><div class="loader-sub">INDEPENDENT VIRTUAL AIRLINE</div><div class="loader-plane">✈</div><div class="loader-track"><div class="loader-progress"></div></div><div class="loader-sub">LOADING YOUR EXPERIENCE</div></div>
-<header class="site-header"><a class="brand" href="index.html">SINGAPORE AIRLINES PTFS</a><button class="menu-toggle" aria-label="Open navigation">☰</button><nav class="site-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="our-fleet.html">Our Fleet</a><a href="destinations.html">Destinations</a><a href="flight-schedule.html">Flight Schedule</a><a href="login.html">Portal Login</a></nav></header>
-<main><section class="page-hero"><div class="eyebrow">LOGIN PORTAL</div><h1>Operations Login</h1><p class="muted">Choose the correct portal for your account. Access is verified by the server; selecting a portal does not grant permissions.</p></section>
-<section class="content"><div class="section-title"><small>SINGAPORE AIRLINES PTFS</small><h2>Operations Login</h2><p class="muted" style="margin:auto">This page is part of the website starter structure.</p></div>
-<div class="notice">This page is currently a starter scaffold. Its real features, data connections and server-side access checks will be implemented in later development stages. No sample staff or passenger accounts have been created.</div>
-<div class="cards" style="margin-top:25px"><article class="card"><h3>Secure by Design</h3><p>Protected actions will require server-side authentication and permission checks.</p></article><article class="card"><h3>Connected Experience</h3><p>Pages will connect to shared airline data when their workflows are implemented.</p></article><article class="card"><h3>Under Development</h3><p>More functionality will be added in planned development phases.</p></article></div>
-</section></main><footer class="site-footer"><strong class="gold">SINGAPORE AIRLINES PTFS</strong><br>Independent Roblox virtual airline. Not affiliated with Singapore Airlines Limited.<br>Fly Better. Fly Together.</footer>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
+.skip-link{position:absolute;left:-999px;top:10px;z-index:3000;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700}
+.skip-link:focus{left:16px}
+section{padding:88px 6%;scroll-margin-top:96px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.icon{width:20px;height:20px;flex:0 0 auto}
+
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.16;font-weight:700}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:3.4px;text-transform:uppercase;color:var(--gold-deep);font-family:var(--sans)}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--gold)}
+.section-title{font-size:clamp(28px,3.6vw,44px);margin:16px 0 14px}
+.section-lead{max-width:660px;color:var(--muted);font-size:15.5px}
+.center{text-align:center}
+.center .section-lead{margin-left:auto;margin-right:auto}
+.center .eyebrow::before{display:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 25px;border-radius:var(--pill);font-size:13px;font-weight:700;letter-spacing:.2px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn .icon{width:17px;height:17px}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-deep));color:#2a1e05;box-shadow:0 12px 26px rgba(168,124,43,.30)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(168,124,43,.40)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,30,60,.28)}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.btn-outline{border:1px solid var(--line);color:var(--navy);background:#fff}
+.btn-outline:hover{border-color:var(--gold);transform:translateY(-3px)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line)}
+.nav{position:relative;max-width:var(--maxw);margin:0 auto;min-height:84px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:47px;height:47px;border-radius:14px}
+.brand-name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.4px;line-height:1.15;color:var(--navy)}
+.brand-name small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:2.6px;color:var(--gold-deep);margin-top:3px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{position:relative;font-size:13px;font-weight:600;color:var(--text);padding:4px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;border-radius:2px;background:var(--gold);transition:width .25s var(--ease)}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.nav-portal{font-size:13px;font-weight:700;color:var(--navy)}
+.nav-portal:hover{color:var(--gold-deep)}
+.menu-btn{display:none;width:47px;height:47px;border-radius:14px;background:var(--navy);color:#fff;align-items:center;justify-content:center}
+.menu-btn .icon{width:22px;height:22px}
+.mobile-only{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:74vh;display:flex;align-items:center;padding:118px 6% 92px;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(105deg,rgba(6,21,45,.95) 0%,rgba(6,21,45,.74) 46%,rgba(6,21,45,.34) 100%),
+    url("https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=cinematic%20luxury%20widebody%20passenger%20jet%20on%20airport%20tarmac%20at%20dusk%2C%20golden%20runway%20lights%2C%20elegant%20aviation%20photography&image_size=landscape_16_9")
+    center/cover no-repeat;
+  background-color:var(--navy)}
+.hero-inner{max-width:760px;position:relative;z-index:2}
+.hero .eyebrow{color:var(--gold-2)}
+.hero h1{color:#fff;font-size:clamp(40px,6.4vw,78px);margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero p{color:rgba(255,255,255,.87);font-size:17px;max-width:565px;margin-bottom:30px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.hero-stats{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hero-stat{padding:20px 22px;border-radius:var(--radius-sm);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-stat strong{display:block;font-family:var(--serif);font-size:22px;color:#fff}
+.hero-stat span{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+/* Bands */
+.band-cream{background:var(--cream)}
+.band-navy{background:var(--navy);color:#fff}
+.band-navy h2,.band-navy h3{color:#fff}
+.band-navy .section-lead{color:rgba(255,255,255,.78)}
+.band-navy .eyebrow{color:var(--gold-2)}
+
+/* Grids & cards */
+.grid{display:grid;gap:22px;margin-top:44px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{padding:32px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.icon-badge{width:54px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:var(--gold-2);margin-bottom:20px}
+.icon-badge .icon{width:25px;height:25px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14.5px}
+.card-num{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:2px;color:var(--gold-deep);margin-bottom:14px}
+.card-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;font-weight:700;color:var(--navy)}
+.card-link .icon{width:15px;height:15px;transition:transform .25s var(--ease)}
+.card-link:hover{color:var(--gold-deep)}
+.card-link:hover .icon{transform:translateX(4px)}
+.band-navy .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:none}
+.band-navy .card p{color:rgba(255,255,255,.78)}
+
+/* Image tiles */
+.tile{position:relative;display:flex;align-items:flex-end;min-height:290px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);transition:transform .35s var(--ease);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s var(--ease)}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,21,45,.02) 30%,rgba(6,21,45,.88))}
+.tile:hover{transform:translateY(-6px)}
+.tile:hover img{transform:scale(1.06)}
+.tile-content{position:relative;z-index:2;padding:26px;width:100%}
+.tile-content span{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold-2)}
+.tile-content h3{color:#fff;font-size:22px;margin-top:6px}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-top:20px}
+.split-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.ticks{list-style:none;margin-top:26px;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text)}
+.ticks .icon{width:20px;height:20px;color:var(--gold-deep);margin-top:2px}
+
+/* CTA band */
+.cta-band{position:relative;overflow:hidden;border-radius:36px;padding:66px 6%;text-align:center;
+  background:linear-gradient(120deg,var(--navy-deep),var(--navy) 58%,var(--navy-soft))}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,rgba(200,162,76,.26),transparent 46%)}
+.cta-band h2{position:relative;color:#fff;font-size:clamp(28px,4vw,46px)}
+.cta-band p{position:relative;color:rgba(255,255,255,.84);max-width:580px;margin:16px auto 30px}
+.cta-btns{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-soft);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .icon{width:18px;height:18px;color:var(--gold-deep);transition:transform .3s var(--ease)}
+.faq-item[open] summary .icon{transform:rotate(90deg)}
+.faq-item p{padding:0 26px 24px;color:var(--muted);font-size:14.5px}
+
+/* Footer */
+footer{background:var(--navy-deep);color:rgba(255,255,255,.72);padding:72px 6% 26px}
+.footer-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.footer-brand{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.footer-brand img{width:46px;height:46px;border-radius:13px}
+.footer-brand b{color:#fff;font-family:var(--serif);font-size:16px;display:block;line-height:1.2}
+.footer-brand small{font-size:9px;letter-spacing:2.4px;color:var(--gold-2);font-weight:700}
+footer h4{color:#fff;font-family:var(--serif);font-size:15px;margin-bottom:16px}
+footer a{display:block;font-size:13.5px;color:rgba(255,255,255,.7);margin:9px 0;transition:color .2s}
+footer a:hover{color:var(--gold-2)}
+.footer-note{font-size:13px;color:rgba(255,255,255,.62);line-height:1.8}
+.footer-bottom{max-width:var(--maxw);margin:46px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Loader */
+#loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle at 50% 40%,var(--navy-soft),var(--navy-deep) 72%);transition:opacity .8s ease,visibility .8s ease}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-emblem{font-size:0}
+.loader-emblem .icon{width:62px;height:62px;color:var(--gold-2);animation:fly 2.4s ease-in-out infinite}
+.loader-brand{font-family:var(--serif);color:#fff;letter-spacing:4px;font-size:14px}
+.loader-bar{width:230px;max-width:70vw;height:3px;border-radius:var(--pill);background:rgba(255,255,255,.18);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:40%;border-radius:var(--pill);background:linear-gradient(90deg,var(--gold-2),var(--gold));animation:load 1.7s ease-in-out infinite}
+.loader-sub{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.6)}
+@keyframes load{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+@keyframes fly{0%,100%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(4px) rotate(-6deg)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .tile img,.loader-emblem .icon{animation:none;transition:none}
+}
+
+/* Responsive */
+@media(max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:880px){
+  .nav-links,.nav-actions{display:none}
+  .menu-btn{display:flex}
+  .mobile-only{display:block}
+  .nav-links.open{display:flex;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:18px;border-radius:24px;background:rgba(255,255,255,.98);backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .nav-links.open a{padding:13px 16px;border-radius:14px;font-size:14px}
+  .nav-links.open a::after{display:none}
+  .nav-links.open a:hover{background:var(--cream)}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  section{padding:64px 5%}
+  .hero{padding:98px 5% 74px;min-height:auto}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .cta-band{padding:48px 6%;border-radius:28px}
+  .footer-grid{grid-template-columns:1fr}
+  .card{padding:26px}
+}
+
+.portal{display:grid;grid-template-columns:270px 1fr;gap:30px;max-width:var(--maxw);margin:0 auto;align-items:start}
+.portal-side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:24px;position:sticky;top:104px}
+.portal-user{display:flex;align-items:center;gap:13px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.avatar{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:var(--gold-2);flex:0 0 auto}
+.portal-user strong{display:block;font-family:var(--serif);color:var(--navy);font-size:15px}
+.portal-user span{font-size:12px;color:var(--muted)}
+.portal-nav{display:grid;gap:4px}
+.portal-nav a{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--text);transition:background .2s,color .2s}
+.portal-nav a .icon{width:17px;height:17px;color:var(--muted)}
+.portal-nav a:hover{background:var(--cream)}
+.portal-nav a[aria-current="page"]{background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:#fff}
+.portal-nav a[aria-current="page"] .icon{color:var(--gold-2)}
+.portal-main{display:grid;gap:24px;align-content:start}
+.guest-bar{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;padding:14px 20px;border-radius:var(--radius-sm);background:var(--cream);border:1px solid var(--line);font-size:13.5px;color:var(--navy)}
+.guest-bar a{font-weight:700;color:var(--gold-deep)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-soft)}
+.stat strong{display:block;font-family:var(--serif);font-size:26px;color:var(--navy)}
+.stat span{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:32px}
+.empty-state{padding:46px;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);text-align:center}
+.empty-state .icon-badge{margin:0 auto 18px}
+.empty-state h3{margin-bottom:10px}
+.empty-state p{color:var(--muted);font-size:14.5px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input,.toolbar select{padding:11px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:13.5px;background:#fff;color:var(--text)}
+.toolbar input{flex:1 1 240px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);background:var(--cream)}
+tbody tr:last-child td{border-bottom:0}
+.field{display:grid;gap:8px;margin-bottom:16px}
+label{font-size:13px;font-weight:700;color:var(--navy)}
+input,select,textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:14px;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field-error{color:#b3261e;font-size:12.5px}
+.field-error:empty{display:none}
+.form-status{margin-top:14px;font-size:14px;color:var(--navy);font-weight:600}
+.form-status a{color:var(--gold-deep);text-decoration:underline}
+.auth-wrap{max-width:460px;margin:0 auto}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:40px}
+.auth-head{text-align:center;margin-bottom:26px}
+.auth-head .icon-badge{margin:0 auto 16px}
+.auth-card .field{display:grid;gap:8px;margin-bottom:18px}
+@media(max-width:960px){.portal{grid-template-columns:1fr}.portal-side{position:static}.portal-nav{display:flex;flex-wrap:wrap;gap:8px}.portal-nav a{padding:9px 13px}.stat-row,.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stat-row,.form-grid{grid-template-columns:1fr}.panel,.empty-state{padding:24px}.auth-card{padding:26px}}
+
+/* Page hero + shared blocks */
+.page-hero{position:relative;overflow:hidden;padding:100px 6% 66px;background:linear-gradient(135deg,var(--navy-deep),var(--navy) 58%,var(--navy-soft));color:#fff}
+.page-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 84% 16%,rgba(200,162,76,.24),transparent 46%)}
+.page-hero .wrap{position:relative;z-index:2}
+.page-hero h1{color:#fff;font-size:clamp(34px,5vw,58px);margin:14px 0 12px}
+.page-hero p{color:rgba(255,255,255,.82);max-width:660px;font-size:16px}
+.crumbs{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:18px}
+.crumbs a{color:var(--gold-2)}
+.crumbs span{margin:0 9px;opacity:.6}
+.notice{max-width:820px;margin:0 auto;padding:38px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);text-align:center}
+.notice .icon-badge{margin:0 auto 18px}
+.notice h3{font-size:20px;margin-bottom:10px}
+.notice p{color:var(--muted);font-size:14.5px}
+.checkbox-row{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-bottom:22px}
+.checkbox-row input{width:auto}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Loading screen -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-emblem"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-plane"></use></svg></div>
+  <div class="loader-brand">SINGAPORE AIRLINES PTFS</div>
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-sub">PREPARING YOUR JOURNEY</div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="Singapore Airlines PTFS home">
+      <img src="/assets/logo.svg" alt="" width="47" height="47">
+      <span class="brand-name">Singapore Airlines<small>PTFS VIRTUAL AIRLINE</small></span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="our-fleet.html">Our Fleet</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="flight-schedule.html">Flight Schedule</a>
+      <a href="community.html">Community</a>
+      <a class="mobile-only" href="book-flight.html">Book a Flight</a>
+      <a class="mobile-only" href="login.html">Member Portal</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="nav-portal" href="login.html">Member Portal</a>
+      <a class="btn btn-gold" href="book-flight.html">Book a Flight</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Page hero -->
+  <section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Operations Portal</nav><span class="eyebrow">Flight Operations</span><h1>Operations Portal</h1><p>Sign in to plan flights, manage routes and oversee day-to-day operations for our independent Roblox PTFS virtual airline.</p></div></section>
+
+  <!-- Sign in -->
+  <section>
+    <div class="wrap">
+      <div class="auth-wrap">
+        <div class="auth-card reveal">
+          <div class="auth-head">
+            <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-plane"></use></svg></div>
+            <h2>Operations Sign In</h2>
+          </div>
+          <form id="opsLoginForm" novalidate>
+            <div class="field">
+              <label for="opsEmail">Email address</label>
+              <input type="email" id="opsEmail" name="email" autocomplete="email" aria-describedby="opsEmailErr">
+              <span class="field-error" id="opsEmailErr" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="opsPassword">Password</label>
+              <input type="password" id="opsPassword" name="password" autocomplete="current-password" aria-describedby="opsPasswordErr">
+              <span class="field-error" id="opsPasswordErr" role="alert"></span>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="opsRemember" name="remember">
+              <label for="opsRemember">Remember me on this device</label>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Sign In</button>
+            <p id="opsStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notice -->
+  <section class="band-cream">
+    <div class="wrap">
+      <div class="notice reveal" role="note" aria-label="About operations access">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg></div>
+        <h3>Operations Access</h3>
+        <p>The operations portal is reserved for members of our virtual airline who manage flights. Access is granted by the operations team and verified by the server once authentication is connected. If you are looking for a different area, return to the member portal.</p>
+        <div style="margin-top:22px">
+          <a class="btn btn-outline" href="login.html">Back to Member Portal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" alt="" width="46" height="46">
+        <span><b>Singapore Airlines PTFS</b><small>YOUR JOURNEY. OUR WORLD.</small></span>
+      </div>
+      <p class="footer-note">An independent virtual airline operating within Roblox Pilot Training Flight Simulator.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="about.html">About Us</a>
+      <a href="our-fleet.html">Our Fleet</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="flight-schedule.html">Flight Schedule</a>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="book-flight.html">Flight Booking</a>
+      <a href="manage-booking.html">Manage Booking</a>
+      <a href="login.html">Member Portal</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="careers.html">Careers</a>
+      <a href="newsroom.html">Newsroom</a>
+      <a href="community.html">Community</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Singapore Airlines PTFS. Independent virtual airline.</span>
+    <span>Not affiliated with Singapore Airlines Limited.</span>
+  </div>
+</footer>
+
 <script>
-window.addEventListener('load',()=>{const loader=document.getElementById('loader');if(loader){setTimeout(()=>loader.classList.add('hidden'),1750)}});
-const menuButton=document.querySelector('.menu-toggle');
-const nav=document.querySelector('.site-nav');
-if(menuButton&&nav){menuButton.addEventListener('click',()=>{nav.classList.toggle('open');menuButton.textContent=nav.classList.contains('open')?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.textContent='☰'}))}
-</script></body></html>
+(function () {
+  "use strict";
+
+  /* Loading screen */
+  var loader = document.getElementById("loader");
+  if (loader) {
+    var shown = false;
+    try { shown = sessionStorage.getItem("siaWelcomeShown") === "yes"; } catch (e) {}
+    if (shown) {
+      loader.remove();
+    } else {
+      try { sessionStorage.setItem("siaWelcomeShown", "yes"); } catch (e) {}
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          loader.classList.add("hidden");
+          setTimeout(function () { loader.remove(); }, 850);
+        }, 1500);
+      });
+    }
+  }
+
+  /* Mobile navigation */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", function () {
+      var open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    });
+    navLinks.addEventListener("click", function (event) {
+      if (event.target.tagName === "A") {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation menu");
+      }
+    });
+  }
+
+  /* Scroll reveal */
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (el) { observer.observe(el); });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("opsLoginForm");
+  if (!form) { return; }
+
+  var email = document.getElementById("opsEmail");
+  var password = document.getElementById("opsPassword");
+  var emailErr = document.getElementById("opsEmailErr");
+  var passwordErr = document.getElementById("opsPasswordErr");
+  var status = document.getElementById("opsStatus");
+
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    emailErr.textContent = "";
+    passwordErr.textContent = "";
+    status.textContent = "";
+
+    var ok = true;
+
+    if (!email.value.trim()) {
+      emailErr.textContent = "Please enter your email address.";
+      ok = false;
+    } else if (!validEmail(email.value.trim())) {
+      emailErr.textContent = "Please enter a valid email address.";
+      ok = false;
+    }
+
+    if (password.value.length < 6) {
+      passwordErr.textContent = "Password must be at least 6 characters.";
+      ok = false;
+    }
+
+    if (!ok) { return; }
+
+    status.innerHTML = 'Operations sign-in is not yet available. Access will be activated once authentication is connected. <a href="operations-dashboard.html">Preview the operations dashboard</a>.';
+  });
+})();
+</script>
+
+</body>
+</html>

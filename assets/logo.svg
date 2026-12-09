@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Singapore Airlines PTFS emblem">
+  <defs>
+    <linearGradient id="siaGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7CE94"/>
+      <stop offset="0.55" stop-color="#C8A24C"/>
+      <stop offset="1" stop-color="#A87C2B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="#0A1E3C"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="url(#siaGold)" stroke-width="2"/>
+  <path d="M27 72c18-9 37-17 67-39-13 18-27 33-46 44 12-3 25-7 38-17-11 17-33 27-59 12z"
+        fill="url(#siaGold)"/>
+  <path d="M60 18l2.6 5.7 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"
+        fill="url(#siaGold)" opacity="0.85"/>
+</svg>

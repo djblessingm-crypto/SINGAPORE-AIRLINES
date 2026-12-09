@@ -5,6 +5,7 @@ const path = require("path");
 const app = express();
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({limit:"1mb"}));
+app.use("/assets", express.static(path.join(__dirname,"assets")));
 app.use(express.static(path.join(__dirname,"html")));
 app.get("/",(req,res)=>res.sendFile(path.join(__dirname,"html","index.html")));
 app.get("/health",(req,res)=>res.json({status:"starter-online"}));

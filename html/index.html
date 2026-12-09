@@ -1,1081 +1,682 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8CCDF2">
-<title>Singapore Airlines PTFS | Welcome Aboard</title>
-
+<meta name="theme-color" content="#0A1E3C">
+<meta name="description" content="Singapore Airlines PTFS - an independent Roblox Pilot Training Flight Simulator virtual airline. Discover our fleet, destinations, community and jumpseat-friendly passenger experience.">
+<meta property="og:title" content="Singapore Airlines PTFS | Your Journey. Our World.">
+<meta property="og:description" content="An independent Roblox PTFS virtual airline. Your Journey. Our World.">
+<title>Singapore Airlines PTFS | Your Journey. Our World.</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <style>
-:root {
-    --blue: #8CCDF2;
-    --blue-dark: #58B2E5;
-    --blue-light: #B8E2F8;
-    --pale: #DDF1FC;
-    --white: #FFFFFF;
-    --cream: #F3F9FD;
-    --text: #18364B;
-    --muted: #657F91;
-    --radius: 24px;
-    --shadow: 0 12px 40px rgba(60,130,170,.09);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    background: var(--white);
-    line-height: 1.6;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-    border: none;
-}
-
-section {
-    padding: 85px 6%;
-    scroll-margin-top: 85px;
-}
-
-/* =========================
-   CINEMATIC LOADING SCREEN
-========================= */
-
-#welcome-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    background:
-        radial-gradient(ellipse at 50% 80%, #A8DDF8 0%, transparent 48%),
-        linear-gradient(135deg, #58B2E5, #8CCDF2 60%, #DDF1FC);
-    transition: opacity .9s ease, visibility .9s ease;
-}
-
-#welcome-loader.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.loader-video-placeholder {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(24,54,75,.55),
-        rgba(24,54,75,.05)
-    );
-}
-
-/* Future welcome video goes here */
-
-.loader-content {
-    position: relative;
-    z-index: 2;
-    padding: 25px;
-    animation: welcomeFade 1.2s ease;
-}
-
-.loader-brand {
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 6px;
-}
-
-.loader-content h1 {
-    font-size: clamp(35px, 7vw, 65px);
-    margin: 25px 0 8px;
-    letter-spacing: 3px;
-}
-
-.loader-subtitle {
-    font-size: 12px;
-    letter-spacing: 4px;
-    color: white;
-}
-
-.loader-progress {
-    width: 280px;
-    max-width: 80vw;
-    height: 4px;
-    margin: 45px auto 18px;
-    background: rgba(255,255,255,.4);
-    overflow: hidden;
-    border-radius: 20px;
-}
-
-.loader-progress span {
-    display: block;
-    height: 100%;
-    width: 35%;
-    background: white;
-    animation: loaderMove 1.8s ease-in-out infinite;
-}
-
-.loader-status {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: white;
-}
-
-@keyframes loaderMove {
-    from { transform: translateX(-110%); }
-    to { transform: translateX(310%); }
-}
-
-@keyframes welcomeFade {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* =========================
-   NORMAL PAGE LOADER
-========================= */
-
-#normal-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 99998;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 18px;
-    background: white;
-}
-
-.normal-spinner {
-    width: 43px;
-    height: 43px;
-    border: 4px solid var(--pale);
-    border-top-color: var(--blue-dark);
-    border-radius: 50%;
-    animation: spin .8s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-/* =========================
-   NAVIGATION
-========================= */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(255,255,255,.95);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid #E6F2F9;
-}
-
-.navbar {
-    max-width: 1400px;
-    min-height: 82px;
-    margin: auto;
-    padding: 12px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--text);
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.brand-mark {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    background: var(--blue);
-    color: white;
-    border-radius: 15px;
-    font-size: 15px;
-}
-
-.brand small {
-    display: block;
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.nav-links a {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text);
-    transition: color .2s;
-}
-
-.nav-links a:hover {
-    color: var(--blue-dark);
-}
-
-.nav-cta {
-    padding: 12px 20px;
-    background: var(--blue);
-    color: white !important;
-    border-radius: 30px;
-}
-
-.menu-button {
-    display: none;
-    background: var(--blue);
-    color: white;
-    width: 45px;
-    height: 45px;
-    border-radius: 14px;
-    font-size: 23px;
-}
-
-/* =========================
-   GENERAL COMPONENTS
-========================= */
-
-.section-inner {
-    max-width: 1250px;
-    margin: auto;
-}
-
-.section-label {
-    color: var(--blue-dark);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-.section-heading {
-    font-size: clamp(27px, 4vw, 43px);
-    color: var(--text);
-    line-height: 1.2;
-    margin-bottom: 18px;
-}
-
-.section-description {
-    max-width: 700px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.center {
-    text-align: center;
-}
-
-.section-heading.center,
-.section-description.center {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 23px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
-    transition: .25s;
-}
-
-.button:hover {
-    transform: translateY(-3px);
-}
-
-.button-primary {
-    background: var(--blue);
-    color: white;
-}
-
-.button-light {
-    background: white;
-    color: var(--text);
-}
-
-.button-outline {
-    border: 1px solid white;
-    color: white;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-top: 35px;
-}
-
-.card {
-    padding: 28px;
-    background: white;
-    border: 1px solid #E7F2F9;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    transition: .25s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 18px 45px rgba(60,130,170,.15);
-}
-
-.card h3 {
-    color: var(--text);
-    font-size: 18px;
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.card-number {
-    color: var(--blue-dark);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
-.soft {
-    background: var(--cream);
-}
-
-.dark {
-    background: #8CCDF2;
-    color: white;
-}
-
-.dark .section-heading,
-.dark .card h3 {
-    color: white;
-}
-
-.dark .section-description,
-.dark .card p {
-    color: #F4FBFF;
-}
-
-.dark .card {
-    background: rgba(255,255,255,.18);
-    border-color: rgba(255,255,255,.3);
-    box-shadow: none;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    color: white;
-    background:
-        linear-gradient(90deg, rgba(24,54,75,.78), rgba(24,54,75,.15)),
-        url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85")
-        center/cover;
-}
-
-.hero-content {
-    max-width: 1250px;
-    width: 100%;
-    margin: auto;
-    padding: 80px 6%;
-}
-
-.hero-label {
-    color: #DDF1FC;
-    letter-spacing: 5px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.hero h1 {
-    max-width: 750px;
-    font-size: clamp(42px, 7vw, 78px);
-    line-height: 1.05;
-    margin: 22px 0;
-}
-
-.hero p {
-    max-width: 560px;
-    color: #F4FBFF;
-    font-size: 16px;
-    margin-bottom: 30px;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-}
-
-/* =========================
-   STATS
-========================= */
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.stat {
-    padding: 25px;
-    border-radius: 20px;
-    background: white;
-    text-align: center;
-    border: 1px solid #E7F2F9;
-}
-
-.stat strong {
-    display: block;
-    color: var(--blue-dark);
-    font-size: 30px;
-}
-
-.stat span {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* =========================
-   IMAGE PANELS
-========================= */
-
-.image-panel {
-    min-height: 260px;
-    border-radius: var(--radius);
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: end;
-    padding: 25px;
-    color: white;
-    overflow: hidden;
-    background-color: var(--blue);
-}
-
-.image-panel h3 {
-    font-size: 23px;
-}
-
-/* =========================
-   BOOKING
-========================= */
-
-.booking-panel {
-    background: white;
-    padding: 30px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    margin-top: 35px;
-}
-
-.booking-fields {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.booking-fields label {
-    display: block;
-    color: var(--text);
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.booking-fields input {
-    width: 100%;
-    padding: 14px;
-    border-radius: 13px;
-    border: 1px solid #D7EAF6;
-    background: white;
-    color: var(--text);
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    padding: 60px 6% 25px;
-    background: #EAF6FD;
-    color: var(--text);
-}
-
-.footer-inner {
-    max-width: 1250px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
-}
-
-footer h3 {
-    color: var(--blue-dark);
-    margin-bottom: 15px;
-}
-
-footer p,
-footer a {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-footer a {
-    display: block;
-    margin: 8px 0;
-}
-
-.footer-bottom {
-    border-top: 1px solid #CDE7F6;
-    margin-top: 40px;
-    padding-top: 20px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:950px) {
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 82px;
-        left: 0;
-        right: 0;
-        background: white;
-        padding: 25px 6%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 17px;
-        box-shadow: var(--shadow);
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .menu-button {
-        display: block;
-    }
-
-    .grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-}
-
-@media(max-width:650px) {
-    section {
-        padding: 65px 5%;
-    }
-
-    .grid,
-    .stats-grid,
-    .booking-fields,
-    .footer-inner {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 570px;
-    }
-
-    .hero-content {
-        padding: 65px 6%;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .card {
-        padding: 23px;
-    }
-
-    .navbar {
-        min-height: 72px;
-    }
-
-    .nav-links {
-        top: 72px;
-    }
+:root{
+  --white:#ffffff;
+  --cream:#f6f8fb;
+  --navy:#0a1e3c;
+  --navy-deep:#06152d;
+  --navy-soft:#142f57;
+  --gold:#c8a24c;
+  --gold-2:#e7ce94;
+  --gold-deep:#a87c2b;
+  --text:#13253f;
+  --muted:#586a84;
+  --line:rgba(10,30,60,.10);
+  --radius:26px;
+  --radius-sm:18px;
+  --pill:999px;
+  --shadow:0 20px 55px rgba(10,30,60,.10);
+  --shadow-soft:0 12px 32px rgba(10,30,60,.07);
+  --maxw:1240px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
+.skip-link{position:absolute;left:-999px;top:10px;z-index:3000;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700}
+.skip-link:focus{left:16px}
+section{padding:88px 6%;scroll-margin-top:96px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.icon{width:20px;height:20px;flex:0 0 auto}
+
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.16;font-weight:700}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:3.4px;text-transform:uppercase;color:var(--gold-deep);font-family:var(--sans)}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--gold)}
+.section-title{font-size:clamp(28px,3.6vw,44px);margin:16px 0 14px}
+.section-lead{max-width:660px;color:var(--muted);font-size:15.5px}
+.center{text-align:center}
+.center .section-lead{margin-left:auto;margin-right:auto}
+.center .eyebrow::before{display:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 25px;border-radius:var(--pill);font-size:13px;font-weight:700;letter-spacing:.2px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn .icon{width:17px;height:17px}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-deep));color:#2a1e05;box-shadow:0 12px 26px rgba(168,124,43,.30)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(168,124,43,.40)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,30,60,.28)}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+.btn-outline{border:1px solid var(--line);color:var(--navy);background:#fff}
+.btn-outline:hover{border-color:var(--gold);transform:translateY(-3px)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line)}
+.nav{position:relative;max-width:var(--maxw);margin:0 auto;min-height:84px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:47px;height:47px;border-radius:14px}
+.brand-name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.4px;line-height:1.15;color:var(--navy)}
+.brand-name small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:2.6px;color:var(--gold-deep);margin-top:3px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{position:relative;font-size:13px;font-weight:600;color:var(--text);padding:4px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;border-radius:2px;background:var(--gold);transition:width .25s var(--ease)}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.nav-portal{font-size:13px;font-weight:700;color:var(--navy)}
+.nav-portal:hover{color:var(--gold-deep)}
+.menu-btn{display:none;width:47px;height:47px;border-radius:14px;background:var(--navy);color:#fff;align-items:center;justify-content:center}
+.menu-btn .icon{width:22px;height:22px}
+.mobile-only{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:74vh;display:flex;align-items:center;padding:118px 6% 92px;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(105deg,rgba(6,21,45,.95) 0%,rgba(6,21,45,.74) 46%,rgba(6,21,45,.34) 100%),
+    url("https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=cinematic%20luxury%20widebody%20passenger%20jet%20on%20airport%20tarmac%20at%20dusk%2C%20golden%20runway%20lights%2C%20elegant%20aviation%20photography&image_size=landscape_16_9")
+    center/cover no-repeat;
+  background-color:var(--navy)}
+.hero-inner{max-width:760px;position:relative;z-index:2}
+.hero .eyebrow{color:var(--gold-2)}
+.hero h1{color:#fff;font-size:clamp(40px,6.4vw,78px);margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero p{color:rgba(255,255,255,.87);font-size:17px;max-width:565px;margin-bottom:30px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.hero-stats{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hero-stat{padding:20px 22px;border-radius:var(--radius-sm);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-stat strong{display:block;font-family:var(--serif);font-size:22px;color:#fff}
+.hero-stat span{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+/* Bands */
+.band-cream{background:var(--cream)}
+.band-navy{background:var(--navy);color:#fff}
+.band-navy h2,.band-navy h3{color:#fff}
+.band-navy .section-lead{color:rgba(255,255,255,.78)}
+.band-navy .eyebrow{color:var(--gold-2)}
+
+/* Grids & cards */
+.grid{display:grid;gap:22px;margin-top:44px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{padding:32px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.icon-badge{width:54px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:var(--gold-2);margin-bottom:20px}
+.icon-badge .icon{width:25px;height:25px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14.5px}
+.card-num{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:2px;color:var(--gold-deep);margin-bottom:14px}
+.card-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;font-weight:700;color:var(--navy)}
+.card-link .icon{width:15px;height:15px;transition:transform .25s var(--ease)}
+.card-link:hover{color:var(--gold-deep)}
+.card-link:hover .icon{transform:translateX(4px)}
+.band-navy .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:none}
+.band-navy .card p{color:rgba(255,255,255,.78)}
+
+/* Image tiles */
+.tile{position:relative;display:flex;align-items:flex-end;min-height:290px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);transition:transform .35s var(--ease);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s var(--ease)}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,21,45,.02) 30%,rgba(6,21,45,.88))}
+.tile:hover{transform:translateY(-6px)}
+.tile:hover img{transform:scale(1.06)}
+.tile-content{position:relative;z-index:2;padding:26px;width:100%}
+.tile-content span{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold-2)}
+.tile-content h3{color:#fff;font-size:22px;margin-top:6px}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-top:20px}
+.split-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.ticks{list-style:none;margin-top:26px;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text)}
+.ticks .icon{width:20px;height:20px;color:var(--gold-deep);margin-top:2px}
+
+/* CTA band */
+.cta-band{position:relative;overflow:hidden;border-radius:36px;padding:66px 6%;text-align:center;
+  background:linear-gradient(120deg,var(--navy-deep),var(--navy) 58%,var(--navy-soft))}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,rgba(200,162,76,.26),transparent 46%)}
+.cta-band h2{position:relative;color:#fff;font-size:clamp(28px,4vw,46px)}
+.cta-band p{position:relative;color:rgba(255,255,255,.84);max-width:580px;margin:16px auto 30px}
+.cta-btns{position:relative;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-soft);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .icon{width:18px;height:18px;color:var(--gold-deep);transition:transform .3s var(--ease)}
+.faq-item[open] summary .icon{transform:rotate(90deg)}
+.faq-item p{padding:0 26px 24px;color:var(--muted);font-size:14.5px}
+
+/* Footer */
+footer{background:var(--navy-deep);color:rgba(255,255,255,.72);padding:72px 6% 26px}
+.footer-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.footer-brand{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.footer-brand img{width:46px;height:46px;border-radius:13px}
+.footer-brand b{color:#fff;font-family:var(--serif);font-size:16px;display:block;line-height:1.2}
+.footer-brand small{font-size:9px;letter-spacing:2.4px;color:var(--gold-2);font-weight:700}
+footer h4{color:#fff;font-family:var(--serif);font-size:15px;margin-bottom:16px}
+footer a{display:block;font-size:13.5px;color:rgba(255,255,255,.7);margin:9px 0;transition:color .2s}
+footer a:hover{color:var(--gold-2)}
+.footer-note{font-size:13px;color:rgba(255,255,255,.62);line-height:1.8}
+.footer-bottom{max-width:var(--maxw);margin:46px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Loader */
+#loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle at 50% 40%,var(--navy-soft),var(--navy-deep) 72%);transition:opacity .8s ease,visibility .8s ease}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-emblem{font-size:0}
+.loader-emblem .icon{width:62px;height:62px;color:var(--gold-2);animation:fly 2.4s ease-in-out infinite}
+.loader-brand{font-family:var(--serif);color:#fff;letter-spacing:4px;font-size:14px}
+.loader-bar{width:230px;max-width:70vw;height:3px;border-radius:var(--pill);background:rgba(255,255,255,.18);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:40%;border-radius:var(--pill);background:linear-gradient(90deg,var(--gold-2),var(--gold));animation:load 1.7s ease-in-out infinite}
+.loader-sub{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.6)}
+@keyframes load{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+@keyframes fly{0%,100%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(4px) rotate(-6deg)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .tile img,.loader-emblem .icon{animation:none;transition:none}
+}
+
+/* Responsive */
+@media(max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:880px){
+  .nav-links,.nav-actions{display:none}
+  .menu-btn{display:flex}
+  .mobile-only{display:block}
+  .nav-links.open{display:flex;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:18px;border-radius:24px;background:rgba(255,255,255,.98);backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .nav-links.open a{padding:13px 16px;border-radius:14px;font-size:14px}
+  .nav-links.open a::after{display:none}
+  .nav-links.open a:hover{background:var(--cream)}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  section{padding:64px 5%}
+  .hero{padding:98px 5% 74px;min-height:auto}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .cta-band{padding:48px 6%;border-radius:28px}
+  .footer-grid{grid-template-columns:1fr}
+  .card{padding:26px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- CINEMATIC WELCOME -->
-<div id="welcome-loader">
-    <div class="loader-video-placeholder">
-        <!-- VIDEO WILL BE ADDED HERE LATER -->
-    </div>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-    <div class="loader-content">
-        <div class="loader-brand">SINGAPORE AIRLINES PTFS</div>
-        <h1>WELCOME ABOARD</h1>
-        <div class="loader-subtitle">YOUR JOURNEY. OUR WORLD.</div>
-        <div class="loader-progress"><span></span></div>
-        <div class="loader-status">PREPARING YOUR JOURNEY...</div>
-    </div>
+<!-- Loading screen -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-emblem"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-plane"></use></svg></div>
+  <div class="loader-brand">SINGAPORE AIRLINES PTFS</div>
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-sub">PREPARING YOUR JOURNEY</div>
 </div>
 
-<!-- HEADER -->
-<header>
-<nav class="navbar">
-    <a href="index.html" class="brand">
-        <div class="brand-mark">SIA</div>
-        <div>
-            SINGAPORE AIRLINES
-            <small>PTFS VIRTUAL AIRLINE</small>
-        </div>
+<!-- Header -->
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html" aria-label="Singapore Airlines PTFS home">
+      <img src="/assets/logo.svg" alt="" width="47" height="47">
+      <span class="brand-name">Singapore Airlines<small>PTFS VIRTUAL AIRLINE</small></span>
     </a>
 
-    <button class="menu-button" id="menuButton" aria-label="Open navigation">
-        ☰
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
     </button>
 
     <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#fleet">Fleet</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#experience">Experience</a>
-        <a href="#community">Community</a>
-        <a href="flight-schedule.html">Flight Schedule</a>
-        <a href="booking.html">Book a Flight</a>
-        <a href="portal.html" class="nav-cta">Member Portal</a>
+      <a href="#home">Home</a>
+      <a href="about.html">About</a>
+      <a href="our-fleet.html">Our Fleet</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="flight-schedule.html">Flight Schedule</a>
+      <a href="community.html">Community</a>
+      <a class="mobile-only" href="book-flight.html">Book a Flight</a>
+      <a class="mobile-only" href="login.html">Member Portal</a>
     </div>
-</nav>
+
+    <div class="nav-actions">
+      <a class="nav-portal" href="login.html">Member Portal</a>
+      <a class="btn btn-gold" href="book-flight.html">Book a Flight</a>
+    </div>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 
-<!-- 1 HOME -->
-<section class="hero" id="home">
-<div class="hero-content">
-    <div class="hero-label">WELCOME TO SINGAPORE AIRLINES PTFS</div>
-    <h1>Your Journey.<br>Our World.</h1>
-    <p>Discover a virtual airline experience built around aviation, community, teamwork and the excitement of flight.</p>
-    <div class="hero-buttons">
-        <a href="booking.html" class="button button-primary">Book Your Flight</a>
-        <a href="#about" class="button button-outline">Discover Our Airline</a>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <span class="eyebrow">Welcome to Singapore Airlines PTFS</span>
+      <h1>Your Journey.<br><em>Our World.</em></h1>
+      <p>An independent virtual airline built around aviation, community and the joy of flight inside Roblox Pilot Training Flight Simulator.</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="book-flight.html">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-ticket"></use></svg>
+          Book Your Flight
+        </a>
+        <a class="btn btn-ghost" href="our-fleet.html">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-plane"></use></svg>
+          Explore Our Fleet
+        </a>
+      </div>
+
+      <div class="hero-stats" role="list">
+        <div class="hero-stat" role="listitem"><strong>PTFS</strong><span>Our simulator</span></div>
+        <div class="hero-stat" role="listitem"><strong>Virtual</strong><span>Airline operations</span></div>
+        <div class="hero-stat" role="listitem"><strong>Global</strong><span>Our ambition</span></div>
+        <div class="hero-stat" role="listitem"><strong>Community</strong><span>Our foundation</span></div>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 2 INTRODUCTION -->
-<section id="introduction">
-<div class="section-inner center">
-    <div class="section-label">THE EXPERIENCE</div>
-    <h2 class="section-heading center">A Different Way to Experience Aviation</h2>
-    <p class="section-description center">Singapore Airlines PTFS brings together virtual pilots, passengers and aviation enthusiasts through organised flights and a shared passion for aviation.</p>
-</div>
-</section>
-
-<!-- 3 ABOUT -->
-<section class="soft" id="about">
-<div class="section-inner">
-    <div class="section-label">WHO WE ARE</div>
-    <h2 class="section-heading">About Our Airline</h2>
-    <p class="section-description">We are an independent virtual airline operating within Roblox Pilot Training Flight Simulator.</p>
-    <div class="grid">
-        <div class="card"><div class="card-number">01</div><h3>Our Mission</h3><p>To bring people together through virtual aviation and memorable flights.</p></div>
-        <div class="card"><div class="card-number">02</div><h3>Our Vision</h3><p>To build a recognised and well-organised virtual airline community.</p></div>
-        <div class="card"><div class="card-number">03</div><h3>Our Standards</h3><p>Respect, teamwork, professionalism and reliability.</p></div>
+  <!-- Intro -->
+  <section>
+    <div class="wrap center reveal">
+      <span class="eyebrow center">The Experience</span>
+      <h2 class="section-title">A Different Way to Experience Aviation</h2>
+      <p class="section-lead">Singapore Airlines PTFS brings together virtual pilots, passengers and aviation enthusiasts through organised flights and a shared passion for aviation.</p>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 4 OVERVIEW -->
-<section id="overview">
-<div class="section-inner">
-    <div class="section-label">AT A GLANCE</div>
-    <h2 class="section-heading">Our Airline Overview</h2>
-    <div class="stats-grid">
-        <div class="stat"><strong>PTFS</strong><span>Our flight simulator</span></div>
-        <div class="stat"><strong>Virtual</strong><span>Airline operations</span></div>
-        <div class="stat"><strong>Global</strong><span>Our ambition</span></div>
-        <div class="stat"><strong>Community</strong><span>Our foundation</span></div>
+  <!-- About -->
+  <section class="band-cream" id="about">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="section-title">About Our Airline</h2>
+        <p class="section-lead">We are an independent virtual airline operating within Roblox Pilot Training Flight Simulator. We are not affiliated with, endorsed by or connected to the real Singapore Airlines Limited.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="card-num">01</div>
+          <h3>Our Mission</h3>
+          <p>To bring people together through virtual aviation and memorable, well-organised flights.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-num">02</div>
+          <h3>Our Vision</h3>
+          <p>To build a recognised and welcoming virtual airline community within the PTFS world.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-num">03</div>
+          <h3>Our Standards</h3>
+          <p>Respect, teamwork, professionalism and reliability in everything we do.</p>
+        </article>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 5 FLEET -->
-<section class="soft" id="fleet">
-<div class="section-inner">
-    <div class="section-label">OUR AIRCRAFT</div>
-    <h2 class="section-heading">Discover Our Fleet</h2>
-    <p class="section-description">Explore the aircraft types represented in our virtual airline.</p>
-    <div class="grid">
-        <div class="image-panel" style="background-image:linear-gradient(0deg,#18364bcc,transparent),url('https://images.unsplash.com/photo-1556388158-158ea5ccacbd?auto=format&fit=crop&w=900&q=80')"><h3>Airbus A350</h3></div>
-        <div class="image-panel" style="background-image:linear-gradient(0deg,#18364bcc,transparent),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80')"><h3>Airbus A330</h3></div>
-        <div class="image-panel" style="background-image:linear-gradient(0deg,#18364bcc,transparent),url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=80')"><h3>Airbus A320</h3></div>
-        <div class="image-panel" style="background-image:linear-gradient(0deg,#18364bcc,transparent),url('https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=900&q=80')"><h3>Boeing 737</h3></div>
-        <div class="image-panel" style="background-image:linear-gradient(0deg,#18364bcc,transparent),url('https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=900&q=80')"><h3>Boeing 777</h3></div>
-        <div class="image-panel" style="background-image:linear-gradient(0deg,#18364bcc,transparent),url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=900&q=80')"><h3>Boeing 787</h3></div>
+  <!-- Fleet -->
+  <section class="band-navy" id="fleet">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Our Aircraft</span>
+        <h2 class="section-title">Discover Our Fleet</h2>
+        <p class="section-lead">Explore a selection of the aircraft types represented across our virtual airline operations.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20long%20haul%20twin%20engine%20airliner%20climbing%20above%20clouds%2C%20soft%20golden%20sunset%2C%20aviation%20photography&image_size=landscape_4_3" alt="Airbus A350 long-haul airliner climbing above the clouds" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Long Haul</span><h3>Airbus A350</h3></div>
+        </article>
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=widebody%20passenger%20jet%20on%20airport%20apron%20at%20sunrise%2C%20professional%20aviation%20photography&image_size=landscape_4_3" alt="Airbus A330 widebody aircraft on the apron at sunrise" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Widebody</span><h3>Airbus A330</h3></div>
+        </article>
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=narrow%20body%20passenger%20jet%20taxiing%20on%20runway%2C%20clear%20blue%20sky%2C%20aviation%20photography&image_size=landscape_4_3" alt="Airbus A320 narrow-body aircraft taxiing on the runway" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Short Haul</span><h3>Airbus A320</h3></div>
+        </article>
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=commercial%20narrow%20body%20airliner%20on%20runway%20at%20golden%20hour%2C%20aviation%20photography&image_size=landscape_4_3" alt="Boeing 737 airliner on the runway at golden hour" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Regional</span><h3>Boeing 737</h3></div>
+        </article>
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=large%20twin%20engine%20widebody%20jet%20taking%20off%2C%20blue%20sky%2C%20aviation%20photography&image_size=landscape_4_3" alt="Boeing 777 widebody jet taking off" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Long Haul</span><h3>Boeing 777</h3></div>
+        </article>
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=sleek%20modern%20long%20haul%20airliner%20in%20flight%2C%20wing%20view%2C%20cinematic&image_size=landscape_4_3" alt="Boeing 787 airliner in flight seen from the wing" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Modern</span><h3>Boeing 787</h3></div>
+        </article>
+      </div>
+      <div style="margin-top:36px" class="reveal">
+        <a class="btn btn-gold" href="our-fleet.html">View Fleet Details
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+        </a>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 6 DESTINATIONS -->
-<section id="destinations">
-<div class="section-inner">
-    <div class="section-label">EXPLORE THE WORLD</div>
-    <h2 class="section-heading">Our Destinations</h2>
-    <p class="section-description">Discover places featured in our virtual flight network.</p>
-    <div class="grid">
-        <div class="card"><h3>Asia Pacific</h3><p>Explore destinations across the Asia-Pacific region.</p></div>
-        <div class="card"><h3>Europe</h3><p>Discover our virtual European route network.</p></div>
-        <div class="card"><h3>Beyond Asia</h3><p>Explore routes connecting different parts of the world.</p></div>
+  <!-- Destinations -->
+  <section id="destinations">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Explore The World</span>
+        <h2 class="section-title">Our Destinations</h2>
+        <p class="section-lead">Discover the regions featured across our virtual flight network and plan your next journey.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=Singapore%20Marina%20Bay%20skyline%20at%20night%2C%20luxury%20travel%20photography&image_size=landscape_4_3" alt="Singapore city skyline at night" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Home Base</span><h3>Singapore</h3></div>
+        </article>
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=tropical%20asian%20metropolis%20skyline%20at%20sunset%2C%20luxury%20travel%20destination&image_size=landscape_4_3" alt="Tropical Asian city skyline at sunset" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Network</span><h3>Asia Pacific</h3></div>
+        </article>
+        <article class="tile reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=historic%20european%20city%20skyline%20at%20golden%20hour%2C%20luxury%20travel&image_size=landscape_4_3" alt="Historic European city skyline at golden hour" loading="lazy" width="600" height="450">
+          <div class="tile-content"><span>Network</span><h3>Europe</h3></div>
+        </article>
+      </div>
+      <div style="margin-top:36px" class="reveal">
+        <a class="btn btn-outline" href="destinations.html">Explore All Destinations
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-globe"></use></svg>
+        </a>
+      </div>
     </div>
-    <br><a class="button button-primary" href="destinations.html">Explore All Destinations</a>
-</div>
-</section>
+  </section>
 
-<!-- 7 SCHEDULE -->
-<section class="soft" id="schedule">
-<div class="section-inner">
-    <div class="section-label">PLAN YOUR JOURNEY</div>
-    <h2 class="section-heading">Flight Schedule</h2>
-    <p class="section-description">Find upcoming virtual flights, departure information and operational updates.</p>
-    <div class="card">
-        <h3>Find Your Next Flight</h3>
-        <p>View published flight schedules and available flight sessions.</p>
-        <br><a href="flight-schedule.html" class="button button-primary">View Flight Schedule</a>
-    </div>
-</div>
-</section>
-
-<!-- 8 BOOKING -->
-<section id="booking">
-<div class="section-inner">
-    <div class="section-label">RESERVE YOUR PLACE</div>
-    <h2 class="section-heading">Book Your Flight</h2>
-    <p class="section-description">Join an upcoming virtual flight and reserve your passenger place.</p>
-    <div class="booking-panel">
-        <div class="booking-fields">
-            <div><label for="origin">Departure Airport</label><input id="origin" placeholder="Enter departure airport"></div>
-            <div><label for="destination">Arrival Airport</label><input id="destination" placeholder="Enter destination airport"></div>
-            <div><label for="travelDate">Preferred Date</label><input id="travelDate" type="date"></div>
+  <!-- Experience -->
+  <section class="band-cream" id="experience">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-media reveal">
+          <img src="https://core-normal.trae.ai/api/ide/v1/text_to_image?prompt=elegant%20airline%20cabin%20interior%20with%20warm%20golden%20lighting%2C%20luxury%20travel&image_size=landscape_4_3" alt="Elegant airline cabin interior with warm lighting" loading="lazy" width="800" height="600">
         </div>
-        <br><a href="booking.html" class="button button-primary">Continue to Booking</a>
+        <div class="reveal">
+          <span class="eyebrow">On Board</span>
+          <h2 class="section-title">The Passenger Experience</h2>
+          <p class="section-lead">From booking to boarding, we aim to make every virtual flight clear, friendly and memorable.</p>
+          <ul class="ticks">
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"></use></svg> A welcoming, organised passenger journey from start to finish.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"></use></svg> Clear flight information and timely operational updates.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"></use></svg> Support with bookings, check-in and flight questions.</li>
+          </ul>
+          <div style="margin-top:30px">
+            <a class="btn btn-navy" href="travel-information.html">Travel Information
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 9 EXPERIENCE -->
-<section class="soft" id="experience">
-<div class="section-inner">
-    <div class="section-label">ON BOARD</div>
-    <h2 class="section-heading">The Passenger Experience</h2>
-    <div class="grid">
-        <div class="card"><h3>Welcome Aboard</h3><p>A friendly and organised passenger experience.</p></div>
-        <div class="card"><h3>Flight Updates</h3><p>Stay informed about important flight announcements.</p></div>
-        <div class="card"><h3>Passenger Support</h3><p>Get help with bookings and flight-related questions.</p></div>
+  <!-- Schedule -->
+  <section id="schedule">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Plan Your Journey</span>
+        <h2 class="section-title">Flight Schedule</h2>
+        <p class="section-lead">Browse published flight sessions, departure information and operational updates before you book.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-calendar"></use></svg></div>
+          <h3>Find Your Next Flight</h3>
+          <p>View the published schedule and available virtual flight sessions operated by our community.</p>
+          <a class="card-link" href="flight-schedule.html">Open Flight Schedule
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-ticket"></use></svg></div>
+          <h3>Reserve Your Place</h3>
+          <p>Join an upcoming flight and reserve your passenger seat through our booking service.</p>
+          <a class="card-link" href="book-flight.html">Book a Flight
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 10 CHECK-IN -->
-<section id="checkin">
-<div class="section-inner">
-    <div class="section-label">BEFORE DEPARTURE</div>
-    <h2 class="section-heading">Passenger Check-In</h2>
-    <p class="section-description">Prepare for your virtual flight and review the check-in instructions provided for your booking.</p>
-    <div class="card">
-        <h3>Ready to Check In?</h3>
-        <p>Open the passenger portal to view your booking and check-in information.</p>
-        <br><a href="portal.html" class="button button-primary">Open Passenger Portal</a>
+  <!-- Community -->
+  <section class="band-navy" id="community">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Stay Connected</span>
+        <h2 class="section-title">Our Community</h2>
+        <p class="section-lead">Connect with fellow aviation enthusiasts, receive updates and take part in our virtual airline community.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-users"></use></svg></div>
+          <h3>Join the Community</h3>
+          <p>Meet pilots and passengers who share a passion for virtual aviation.</p>
+          <a class="card-link" style="color:var(--gold-2)" href="community.html">Visit Community
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg></div>
+          <h3>Become a Pilot</h3>
+          <p>Learn about pilot expectations, requirements and training within the airline.</p>
+          <a class="card-link" style="color:var(--gold-2)" href="application.html">Pilot Applications
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-headset"></use></svg></div>
+          <h3>Passenger Support</h3>
+          <p>Get help with bookings, check-in and general enquiries about your journey.</p>
+          <a class="card-link" style="color:var(--gold-2)" href="contact.html">Contact Support
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 11 BOARDING -->
-<section class="soft" id="boarding">
-<div class="section-inner">
-    <div class="section-label">AT THE GATE</div>
-    <h2 class="section-heading">Boarding Information</h2>
-    <p class="section-description">Follow your flight's boarding announcements and instructions. Boarding information is provided through our virtual airline services.</p>
-</div>
-</section>
-
-<!-- 12 OPERATIONS -->
-<section class="dark" id="operations">
-<div class="section-inner">
-    <div class="section-label">BEHIND EVERY FLIGHT</div>
-    <h2 class="section-heading">Flight Operations</h2>
-    <p class="section-description">Our virtual operations team coordinates flight sessions, pilot assignments, schedules and operational communication.</p>
-    <div class="grid">
-        <div class="card"><h3>Flight Planning</h3><p>Organising routes and flight sessions.</p></div>
-        <div class="card"><h3>Pilot Coordination</h3><p>Managing virtual pilot assignments.</p></div>
-        <div class="card"><h3>Operations Updates</h3><p>Communicating relevant flight information.</p></div>
+  <!-- Newsroom -->
+  <section id="news">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">What's Happening</span>
+        <h2 class="section-title">Latest News and Announcements</h2>
+        <p class="section-lead">Keep up with airline announcements, community news and important operational updates.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg></div>
+          <h3>Airline Newsroom</h3>
+          <p>Read published announcements and operational notes from the airline.</p>
+          <a class="card-link" href="newsroom.html">Read Announcements
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-plane"></use></svg></div>
+          <h3>Travel Information</h3>
+          <p>Review guidance on baggage, check-in and travelling with us.</p>
+          <a class="card-link" href="travel-information.html">View Travel Information
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-users"></use></svg></div>
+          <h3>Careers and Recruitment</h3>
+          <p>Explore opportunities to contribute to our virtual airline team.</p>
+          <a class="card-link" href="careers.html">View Opportunities
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </a>
+        </article>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 13 PILOTS -->
-<section id="pilots">
-<div class="section-inner">
-    <div class="section-label">OUR FLIGHT CREW</div>
-    <h2 class="section-heading">Become a Pilot</h2>
-    <p class="section-description">Interested in flying with our virtual airline? Learn about pilot expectations, requirements and training.</p>
-    <br><a href="pilot-application.html" class="button button-primary">Pilot Applications</a>
-</div>
-</section>
-
-<!-- 14 TRAINING -->
-<section class="soft" id="training">
-<div class="section-inner">
-    <div class="section-label">LEARN AND DEVELOP</div>
-    <h2 class="section-heading">Pilot Training</h2>
-    <div class="grid">
-        <div class="card"><h3>Getting Started</h3><p>Understand our virtual airline procedures.</p></div>
-        <div class="card"><h3>Flight Standards</h3><p>Learn the expectations for organised flight sessions.</p></div>
-        <div class="card"><h3>Development</h3><p>Continue improving your virtual aviation skills.</p></div>
+  <!-- FAQ -->
+  <section class="band-cream" id="faq">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Frequently Asked Questions</span>
+        <h2 class="section-title">Need to Know Something?</h2>
+        <p class="section-lead">Answers to common questions about our independent virtual airline.</p>
+      </div>
+      <div class="grid grid-2" style="margin-top:36px">
+        <details class="faq-item reveal" open>
+          <summary>Is this the real Singapore Airlines?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg></summary>
+          <p>No. Singapore Airlines PTFS is an independent Roblox virtual airline and is not affiliated with, endorsed by or connected to the real Singapore Airlines Limited.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What is PTFS?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg></summary>
+          <p>PTFS stands for Pilot Training Flight Simulator, a Roblox aviation experience in which our virtual airline operates.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How do I join a flight?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg></summary>
+          <p>Browse the flight schedule, then use the booking service to reserve your passenger place on an upcoming flight.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I become a pilot or staff member?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg></summary>
+          <p>Yes. Visit our community and careers pages to review membership and recruitment information when applications are open.</p>
+        </details>
+      </div>
+      <div style="margin-top:34px" class="reveal">
+        <a class="btn btn-outline" href="faq.html">More Questions
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+        </a>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<!-- 15 CABIN CREW -->
-<section id="cabincrew">
-<div class="section-inner">
-    <div class="section-label">PASSENGER SERVICE</div>
-    <h2 class="section-heading">Cabin Crew</h2>
-    <p class="section-description">Discover the cabin crew role and how team members contribute to a welcoming virtual passenger experience.</p>
-    <br><a href="careers.html" class="button button-primary">Explore Careers</a>
-</div>
-</section>
-
-<!-- 16 STAFF -->
-<section class="soft" id="staff">
-<div class="section-inner">
-    <div class="section-label">THE PEOPLE BEHIND THE AIRLINE</div>
-    <h2 class="section-heading">Meet Our Team</h2>
-    <p class="section-description">Our team supports the airline's administration, finance, operations and pilot services.</p>
-    <div class="card">
-        <h3>Staff Directory</h3>
-        <p>View authorised staff profiles and their assigned responsibilities.</p>
-        <br><a href="staff.html" class="button button-primary">Meet the Team</a>
+  <!-- Final CTA -->
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <span class="eyebrow center" style="color:var(--gold-2)">Your Journey Starts Here</span>
+        <h2>Ready to Fly With Us?</h2>
+        <p>Become part of our virtual airline community and discover a new way to experience aviation.</p>
+        <div class="cta-btns">
+          <a class="btn btn-gold" href="community.html">Join Our Community</a>
+          <a class="btn btn-ghost" href="book-flight.html">Book a Flight</a>
+        </div>
+      </div>
     </div>
-</div>
-</section>
-
-<!-- 17 CAREERS -->
-<section id="careers">
-<div class="section-inner">
-    <div class="section-label">JOIN OUR TEAM</div>
-    <h2 class="section-heading">Careers and Recruitment</h2>
-    <p class="section-description">Explore opportunities to contribute to our virtual airline. Available roles and recruitment requirements are published when applications are open.</p>
-    <br><a href="careers.html" class="button button-primary">View Opportunities</a>
-</div>
-</section>
-
-<!-- 18 COMMUNITY -->
-<section class="dark" id="community">
-<div class="section-inner">
-    <div class="section-label">STAY CONNECTED</div>
-    <h2 class="section-heading">Our Community</h2>
-    <p class="section-description">Connect with fellow aviation enthusiasts, receive updates and take part in our virtual airline community.</p>
-    <br><a href="community.html" class="button button-light">Visit Community</a>
-</div>
-</section>
-
-<!-- 19 NEWS -->
-<section id="news">
-<div class="section-inner">
-    <div class="section-label">WHAT'S HAPPENING</div>
-    <h2 class="section-heading">Latest News and Announcements</h2>
-    <p class="section-description">Keep up with airline announcements, community news and important operational updates.</p>
-    <div class="card">
-        <h3>Airline Newsroom</h3>
-        <p>Visit the newsroom for published announcements.</p>
-        <br><a href="news.html" class="button button-primary">Read Announcements</a>
-    </div>
-</div>
-</section>
-
-<!-- 20 EVENTS -->
-<section class="soft" id="events">
-<div class="section-inner">
-    <div class="section-label">FLY TOGETHER</div>
-    <h2 class="section-heading">Events and Special Flights</h2>
-    <p class="section-description">Discover community events, organised group flights and special virtual aviation experiences.</p>
-    <br><a href="events.html" class="button button-primary">Explore Events</a>
-</div>
-</section>
-
-<!-- 21 SUPPORT -->
-<section id="support">
-<div class="section-inner">
-    <div class="section-label">WE ARE HERE TO HELP</div>
-    <h2 class="section-heading">Passenger Support</h2>
-    <div class="grid">
-        <div class="card"><h3>Booking Help</h3><p>Get help with booking-related questions.</p></div>
-        <div class="card"><h3>Flight Assistance</h3><p>Find assistance for your virtual flight.</p></div>
-        <div class="card"><h3>General Enquiries</h3><p>Contact our team with general questions.</p></div>
-    </div>
-    <br><a href="contact.html" class="button button-primary">Contact Support</a>
-</div>
-</section>
-
-<!-- 22 FAQ -->
-<section class="soft" id="faq">
-<div class="section-inner">
-    <div class="section-label">FREQUENTLY ASKED QUESTIONS</div>
-    <h2 class="section-heading">Need to Know Something?</h2>
-    <div class="grid">
-        <div class="card"><h3>Is this the real Singapore Airlines?</h3><p>No. This is an independent Roblox/PTFS virtual airline and is not affiliated with the real airline.</p></div>
-        <div class="card"><h3>What is PTFS?</h3><p>PTFS stands for Pilot Training Flight Simulator, a Roblox aviation experience.</p></div>
-        <div class="card"><h3>How do I join?</h3><p>Visit our community and review the available membership information.</p></div>
-    </div>
-    <br><a href="faq.html" class="button button-primary">More Questions</a>
-</div>
-</section>
-
-<!-- 23 FINAL CALL TO ACTION -->
-<section class="dark" id="join">
-<div class="section-inner center">
-    <div class="section-label">YOUR JOURNEY STARTS HERE</div>
-    <h2 class="section-heading center">Ready to Fly With Us?</h2>
-    <p class="section-description center">Become part of our virtual airline community and discover a new way to experience aviation.</p>
-    <br>
-    <div class="hero-buttons" style="justify-content:center">
-        <a href="community.html" class="button button-light">Join Our Community</a>
-        <a href="booking.html" class="button button-outline">Book a Flight</a>
-    </div>
-</div>
-</section>
+  </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- Footer -->
 <footer>
-<div class="footer-inner">
+  <div class="footer-grid">
     <div>
-        <h3>SINGAPORE AIRLINES PTFS</h3>
-        <p>An independent virtual airline operating within Roblox Pilot Training Flight Simulator.</p>
-        <br><p>YOUR JOURNEY. OUR WORLD.</p>
+      <div class="footer-brand">
+        <img src="/assets/logo.svg" alt="" width="46" height="46">
+        <span><b>Singapore Airlines PTFS</b><small>YOUR JOURNEY. OUR WORLD.</small></span>
+      </div>
+      <p class="footer-note">An independent virtual airline operating within Roblox Pilot Training Flight Simulator.</p>
     </div>
-
     <div>
-        <h3>Explore</h3>
-        <a href="about.html">About Us</a>
-        <a href="fleet.html">Our Fleet</a>
-        <a href="destinations.html">Destinations</a>
-        <a href="flight-schedule.html">Flight Schedule</a>
+      <h4>Explore</h4>
+      <a href="about.html">About Us</a>
+      <a href="our-fleet.html">Our Fleet</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="flight-schedule.html">Flight Schedule</a>
     </div>
-
     <div>
-        <h3>Services</h3>
-        <a href="booking.html">Flight Booking</a>
-        <a href="portal.html">Member Portal</a>
-        <a href="community.html">Community</a>
-        <a href="contact.html">Contact Us</a>
+      <h4>Services</h4>
+      <a href="book-flight.html">Flight Booking</a>
+      <a href="manage-booking.html">Manage Booking</a>
+      <a href="login.html">Member Portal</a>
+      <a href="contact.html">Contact Us</a>
     </div>
-</div>
-
-<div class="footer-bottom">
-    © 2026 Singapore Airlines PTFS. Independent virtual airline.
-    Not affiliated with Singapore Airlines Limited.
-</div>
+    <div>
+      <h4>Company</h4>
+      <a href="careers.html">Careers</a>
+      <a href="newsroom.html">Newsroom</a>
+      <a href="community.html">Community</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Singapore Airlines PTFS. Independent virtual airline.</span>
+    <span>Not affiliated with Singapore Airlines Limited.</span>
+  </div>
 </footer>
 
 <script>
-/* =========================
-   CINEMATIC WELCOME
-========================= */
-
 (function () {
-    const loader = document.getElementById("welcome-loader");
+  "use strict";
 
-    let alreadyShown = false;
-
-    try {
-        alreadyShown = sessionStorage.getItem("siaWelcomeShown") === "yes";
-
-        if (!alreadyShown) {
-            sessionStorage.setItem("siaWelcomeShown", "yes");
-        }
-    } catch (error) {
-        // Show welcome if session storage is unavailable.
-    }
-
-    if (alreadyShown) {
-        loader.remove();
-        return;
-    }
-
-    window.addEventListener("load", function () {
+  /* Loading screen */
+  var loader = document.getElementById("loader");
+  if (loader) {
+    var shown = false;
+    try { shown = sessionStorage.getItem("siaWelcomeShown") === "yes"; } catch (e) {}
+    if (shown) {
+      loader.remove();
+    } else {
+      try { sessionStorage.setItem("siaWelcomeShown", "yes"); } catch (e) {}
+      window.addEventListener("load", function () {
         setTimeout(function () {
-            loader.classList.add("hidden");
+          loader.classList.add("hidden");
+          setTimeout(function () { loader.remove(); }, 850);
+        }, 1500);
+      });
+    }
+  }
 
-            setTimeout(function () {
-                loader.remove();
-            }, 950);
-        }, 1800);
+  /* Mobile navigation */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", function () {
+      var open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
     });
-})();
-
-/* =========================
-   MOBILE NAVIGATION
-========================= */
-
-const menuButton = document.getElementById("menuButton");
-const navLinks = document.getElementById("navLinks");
-
-menuButton.addEventListener("click", function () {
-    navLinks.classList.toggle("open");
-});
-
-navLinks.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
+    navLinks.addEventListener("click", function (event) {
+      if (event.target.tagName === "A") {
         navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation menu");
+      }
     });
-});
+  }
+
+  /* Scroll reveal */
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (el) { observer.observe(el); });
+  }
+})();
 </script>
 
 </body>
