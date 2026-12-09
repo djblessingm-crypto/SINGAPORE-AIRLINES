@@ -1,0 +1,15 @@
+{
+  "name": "singapore-airlines-ptfs-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent Roblox virtual airline website starter",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  }
+}
