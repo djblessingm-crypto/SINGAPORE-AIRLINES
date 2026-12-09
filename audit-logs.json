@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "756ffc9a-4b81-4599-a742-0f2785c1859d",
+    "timestamp": "2026-12-09T19:46:05.603Z",
+    "actor": "nobody@example.com",
+    "action": "auth.login.failed",
+    "detail": "Failed login attempt.",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "8e44b46c-f092-48d5-b5ea-276d1a9e57af",
+    "timestamp": "2026-12-09T19:46:08.400Z",
+    "actor": "ratelimit@example.com",
+    "action": "auth.login.failed",
+    "detail": "Failed login attempt.",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "4c9ea477-1009-48c8-8eee-338ef75fd36e",
+    "timestamp": "2026-12-09T19:46:08.407Z",
+    "actor": "ratelimit@example.com",
+    "action": "auth.login.failed",
+    "detail": "Failed login attempt.",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "365378c9-ccb1-48bf-9dcb-52dcb73358cc",
+    "timestamp": "2026-12-09T19:46:08.414Z",
+    "actor": "ratelimit@example.com",
+    "action": "auth.login.failed",
+    "detail": "Failed login attempt.",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "9569b33a-bd0a-470a-875c-405e5894f547",
+    "timestamp": "2026-12-09T19:46:08.422Z",
+    "actor": "ratelimit@example.com",
+    "action": "auth.login.failed",
+    "detail": "Failed login attempt.",
+    "ip": "::ffff:127.0.0.1"
+  },
+  {
+    "id": "1b19e3fa-01e4-4d82-82b9-27e6eb3cdd58",
+    "timestamp": "2026-12-09T19:46:08.429Z",
+    "actor": "ratelimit@example.com",
+    "action": "auth.login.failed",
+    "detail": "Failed login attempt.",
+    "ip": "::ffff:127.0.0.1"
+  }
+]
