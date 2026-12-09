@@ -1,0 +1,8 @@
+Singapore Airlines PTFS website starter
+
+HTML pages: 108
+All pages include the same embedded loading-screen design and embedded CSS/JavaScript.
+
+Folders: html, server, data, config, assets, docs.
+The homepage is html/index.html.
+Most pages are scaffolds; authentication, OAuth, database and workflows are not production-ready.
